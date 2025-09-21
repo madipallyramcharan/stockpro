@@ -74,7 +74,7 @@
           setOutput({ loading: true, message: `Analyzing ${portfolio.length} stocks${fileName ? ` from ${fileName}` : ''}...` });
 
           try {
-            const res = await fetch('http://localhost:4000/analyze', { 
+            const res = await fetch('/analyze', { 
               method:'POST', 
               headers:{'Content-Type':'application/json'}, 
               body: JSON.stringify({ portfolio }) 
@@ -120,7 +120,7 @@
 
         async function loadSummary(){
           try {
-            const res = await fetch('http://localhost:4000/usage/summary');
+            const res = await fetch('/usage/summary');
             const data = await res.json();
             setSummary(data);
           } catch (error) {
@@ -275,3 +275,4 @@
     </script>
   </body>
 </html>
+
