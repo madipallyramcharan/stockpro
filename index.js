@@ -1,14 +1,20 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path'); // Used to create correct file paths
 
 const app = express();
-const PORT = 4000;
+// Uses the port Render provides, or 4000 if you're running it locally
+const PORT = process.env.PORT || 4000;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Comprehensive mock stock data for demonstration
+// This line tells Express to serve your HTML, CSS, and JS files
+// from the 'public' directory.
+app.use(express.static(path.join(__dirname, 'public')));
+
+// --- Comprehensive mock stock data for demonstration ---
 const mockStockData = {
   // IT Sector
   'TCS': { price: 3500, sector: 'IT', recommendation: 'BUY', marketCap: '13.2L Cr', pe: 25.4, dividend: 1.2 },
@@ -19,7 +25,6 @@ const mockStockData = {
   'LTIM': { price: 4500, sector: 'IT', recommendation: 'STRONG BUY', marketCap: '1.3L Cr', pe: 28.2, dividend: 0.8 },
   'MPHASIS': { price: 2200, sector: 'IT', recommendation: 'BUY', marketCap: '42K Cr', pe: 24.1, dividend: 1.1 },
   'COFORGE': { price: 4800, sector: 'IT', recommendation: 'HOLD', marketCap: '28K Cr', pe: 26.8, dividend: 0.9 },
-  
   // Banking Sector
   'HDFC': { price: 1800, sector: 'Banking', recommendation: 'STRONG BUY', marketCap: '4.8L Cr', pe: 18.5, dividend: 1.4 },
   'ICICIBANK': { price: 900, sector: 'Banking', recommendation: 'BUY', marketCap: '6.2L Cr', pe: 16.2, dividend: 1.8 },
@@ -28,7 +33,6 @@ const mockStockData = {
   'AXISBANK': { price: 1100, sector: 'Banking', recommendation: 'BUY', marketCap: '3.2L Cr', pe: 15.6, dividend: 1.6 },
   'INDUSINDBK': { price: 1200, sector: 'Banking', recommendation: 'BUY', marketCap: '1.1L Cr', pe: 18.9, dividend: 1.3 },
   'BANDHANBNK': { price: 200, sector: 'Banking', recommendation: 'HOLD', marketCap: '32K Cr', pe: 14.2, dividend: 2.5 },
-  
   // Energy Sector
   'RELIANCE': { price: 2500, sector: 'Energy', recommendation: 'BUY', marketCap: '16.8L Cr', pe: 19.8, dividend: 1.1 },
   'ONGC': { price: 180, sector: 'Energy', recommendation: 'HOLD', marketCap: '2.3L Cr', pe: 8.5, dividend: 4.2 },
@@ -36,12 +40,10 @@ const mockStockData = {
   'BPCL': { price: 350, sector: 'Energy', recommendation: 'BUY', marketCap: '75K Cr', pe: 9.1, dividend: 3.2 },
   'HPCL': { price: 280, sector: 'Energy', recommendation: 'HOLD', marketCap: '40K Cr', pe: 7.8, dividend: 4.1 },
   'GAIL': { price: 120, sector: 'Energy', recommendation: 'BUY', marketCap: '78K Cr', pe: 11.2, dividend: 3.5 },
-  
   // Telecom Sector
   'BHARTIARTL': { price: 800, sector: 'Telecom', recommendation: 'HOLD', marketCap: '4.5L Cr', pe: 28.5, dividend: 0.6 },
   'JIO': { price: 250, sector: 'Telecom', recommendation: 'BUY', marketCap: '1.8L Cr', pe: 22.1, dividend: 1.2 },
   'VODAFONE': { price: 12, sector: 'Telecom', recommendation: 'SELL', marketCap: '8K Cr', pe: 45.2, dividend: 0.0 },
-  
   // FMCG Sector
   'ITC': { price: 450, sector: 'FMCG', recommendation: 'BUY', marketCap: '5.6L Cr', pe: 24.8, dividend: 3.2 },
   'HINDUNILVR': { price: 2500, sector: 'FMCG', recommendation: 'STRONG BUY', marketCap: '5.9L Cr', pe: 65.2, dividend: 1.8 },
@@ -49,7 +51,6 @@ const mockStockData = {
   'DABUR': { price: 550, sector: 'FMCG', recommendation: 'BUY', marketCap: '95K Cr', pe: 45.8, dividend: 1.9 },
   'BRITANNIA': { price: 4200, sector: 'FMCG', recommendation: 'BUY', marketCap: '1.0L Cr', pe: 52.1, dividend: 1.4 },
   'MARICO': { price: 480, sector: 'FMCG', recommendation: 'HOLD', marketCap: '62K Cr', pe: 38.9, dividend: 2.1 },
-  
   // Pharmaceuticals
   'SUNPHARMA': { price: 1000, sector: 'Pharmaceuticals', recommendation: 'BUY', marketCap: '2.4L Cr', pe: 28.5, dividend: 1.8 },
   'DRREDDY': { price: 5500, sector: 'Pharmaceuticals', recommendation: 'HOLD', marketCap: '92K Cr', pe: 32.1, dividend: 1.2 },
@@ -57,7 +58,6 @@ const mockStockData = {
   'BIOCON': { price: 280, sector: 'Pharmaceuticals', recommendation: 'BUY', marketCap: '52K Cr', pe: 35.2, dividend: 0.8 },
   'LUPIN': { price: 800, sector: 'Pharmaceuticals', recommendation: 'HOLD', marketCap: '36K Cr', pe: 28.9, dividend: 1.1 },
   'AUROPHARMA': { price: 950, sector: 'Pharmaceuticals', recommendation: 'BUY', marketCap: '25K Cr', pe: 22.4, dividend: 1.6 },
-  
   // Financial Services
   'BAJAJFINSV': { price: 1200, sector: 'Financial Services', recommendation: 'BUY', marketCap: '1.8L Cr', pe: 18.5, dividend: 1.2 },
   'BAJAJHIND': { price: 1400, sector: 'Financial Services', recommendation: 'BUY', marketCap: '85K Cr', pe: 15.8, dividend: 1.8 },
@@ -65,7 +65,6 @@ const mockStockData = {
   'HDFCAMC': { price: 3200, sector: 'Financial Services', recommendation: 'STRONG BUY', marketCap: '1.2L Cr', pe: 42.1, dividend: 0.9 },
   'ICICIGI': { price: 1200, sector: 'Financial Services', recommendation: 'BUY', marketCap: '1.1L Cr', pe: 28.5, dividend: 1.1 },
   'SBILIFE': { price: 1200, sector: 'Financial Services', recommendation: 'HOLD', marketCap: '1.3L Cr', pe: 35.8, dividend: 0.8 },
-  
   // Automotive
   'BAJAJ-AUTO': { price: 1300, sector: 'Automotive', recommendation: 'BUY', marketCap: '38K Cr', pe: 18.2, dividend: 2.8 },
   'MARUTI': { price: 9500, sector: 'Automotive', recommendation: 'HOLD', marketCap: '2.8L Cr', pe: 28.5, dividend: 1.2 },
@@ -73,7 +72,6 @@ const mockStockData = {
   'M&M': { price: 1400, sector: 'Automotive', recommendation: 'BUY', marketCap: '1.7L Cr', pe: 22.1, dividend: 2.2 },
   'HEROMOTOCO': { price: 2800, sector: 'Automotive', recommendation: 'HOLD', marketCap: '56K Cr', pe: 25.8, dividend: 1.8 },
   'EICHERMOT': { price: 3200, sector: 'Automotive', recommendation: 'BUY', marketCap: '88K Cr', pe: 32.5, dividend: 1.4 },
-  
   // Steel & Metals
   'BAJAJHINDALSTEEL': { price: 1600, sector: 'Steel', recommendation: 'BUY', marketCap: '52K Cr', pe: 12.8, dividend: 2.5 },
   'TATASTEEL': { price: 120, sector: 'Steel', recommendation: 'HOLD', marketCap: '1.4L Cr', pe: 8.5, dividend: 4.2 },
@@ -81,34 +79,28 @@ const mockStockData = {
   'SAIL': { price: 85, sector: 'Steel', recommendation: 'HOLD', marketCap: '35K Cr', pe: 6.8, dividend: 3.5 },
   'HINDALCO': { price: 450, sector: 'Metals', recommendation: 'BUY', marketCap: '1.0L Cr', pe: 18.5, dividend: 2.1 },
   'VEDL': { price: 280, sector: 'Metals', recommendation: 'HOLD', marketCap: '1.1L Cr', pe: 22.8, dividend: 1.5 },
-  
   // Cement
   'ULTRACEMCO': { price: 7500, sector: 'Cement', recommendation: 'BUY', marketCap: '2.1L Cr', pe: 28.5, dividend: 1.2 },
   'SHREECEM': { price: 25000, sector: 'Cement', recommendation: 'HOLD', marketCap: '1.8L Cr', pe: 35.2, dividend: 0.8 },
   'GRASIM': { price: 1800, sector: 'Cement', recommendation: 'BUY', marketCap: '1.2L Cr', pe: 25.8, dividend: 1.9 },
   'AMBUJACEM': { price: 450, sector: 'Cement', recommendation: 'BUY', marketCap: '88K Cr', pe: 22.1, dividend: 2.2 },
-  
   // Power & Utilities
   'NTPC': { price: 180, sector: 'Power', recommendation: 'BUY', marketCap: '1.7L Cr', pe: 8.5, dividend: 4.8 },
   'POWERGRID': { price: 220, sector: 'Power', recommendation: 'HOLD', marketCap: '2.1L Cr', pe: 12.2, dividend: 3.5 },
   'ADANIPORTS': { price: 750, sector: 'Infrastructure', recommendation: 'BUY', marketCap: '1.6L Cr', pe: 18.5, dividend: 1.8 },
   'ADANIGREEN': { price: 1200, sector: 'Renewable Energy', recommendation: 'STRONG BUY', marketCap: '1.9L Cr', pe: 45.2, dividend: 0.5 },
-  
   // Media & Entertainment
   'ZEEL': { price: 180, sector: 'Media', recommendation: 'HOLD', marketCap: '17K Cr', pe: 28.5, dividend: 1.2 },
   'SUNTV': { price: 450, sector: 'Media', recommendation: 'BUY', marketCap: '18K Cr', pe: 22.8, dividend: 2.1 },
   'NETWORK18': { price: 85, sector: 'Media', recommendation: 'HOLD', marketCap: '8K Cr', pe: 35.2, dividend: 0.8 },
-  
   // Real Estate
   'DLF': { price: 450, sector: 'Real Estate', recommendation: 'BUY', marketCap: '1.1L Cr', pe: 25.8, dividend: 1.5 },
   'GODREJPROP': { price: 1200, sector: 'Real Estate', recommendation: 'HOLD', marketCap: '28K Cr', pe: 32.1, dividend: 1.8 },
   'SUNTECK': { price: 380, sector: 'Real Estate', recommendation: 'BUY', marketCap: '12K Cr', pe: 18.5, dividend: 2.2 },
-  
   // Airlines & Travel
   'INDIGO': { price: 2200, sector: 'Airlines', recommendation: 'HOLD', marketCap: '88K Cr', pe: 45.2, dividend: 0.0 },
   'SPICEJET': { price: 45, sector: 'Airlines', recommendation: 'SELL', marketCap: '3K Cr', pe: 0, dividend: 0.0 },
   'MAKEMYTRIP': { price: 2800, sector: 'Travel', recommendation: 'BUY', marketCap: '15K Cr', pe: 0, dividend: 0.0 },
-  
   // E-commerce & Technology
   'ZOMATO': { price: 85, sector: 'E-commerce', recommendation: 'HOLD', marketCap: '72K Cr', pe: 0, dividend: 0.0 },
   'PAYTM': { price: 650, sector: 'Fintech', recommendation: 'HOLD', marketCap: '42K Cr', pe: 0, dividend: 0.0 },
@@ -250,7 +242,8 @@ function generateAdvice(portfolio) {
   return advice;
 }
 
-// Routes
+// --- API Routes ---
+
 app.post('/analyze', (req, res) => {
   try {
     const { portfolio } = req.body;
@@ -269,10 +262,7 @@ app.post('/analyze', (req, res) => {
       });
     }
     
-    // Generate advice
     const summary = generateAdvice(portfolio);
-    
-    // Calculate billing (mock)
     const baseCost = 0.50; // $0.50 per portfolio
     const perAdviceCost = 0.10; // $0.10 per stock
     const totalCost = baseCost + (portfolio.length * perAdviceCost);
@@ -302,7 +292,6 @@ app.post('/analyze', (req, res) => {
 });
 
 app.get('/usage/summary', (req, res) => {
-  // Mock usage summary
   res.json({
     totalRequests: 15,
     totalCost: 7.50,
@@ -324,10 +313,17 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Start server
+// --- Catch-all Route ---
+// This must be the LAST route. It sends the `index.html` file to the client
+// for any request that doesn't match one of the API routes above.
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// --- Start Server ---
 app.listen(PORT, () => {
-  console.log(`🚀 Stock Consultant Backend Server running on http://localhost:${PORT}`);
-  console.log(`📊 Health check: http://localhost:${PORT}/health`);
+  console.log(`🚀 Stock Consultant Server running on http://localhost:${PORT}`);
+  console.log(`📊 Health check available at http://localhost:${PORT}/health`);
   console.log(`📈 Ready to analyze portfolios!`);
 });
 
